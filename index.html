@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gracey Glow - Jewelry & Beauty</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/countup.js/2.0.8/countUp.min.js"></script>
+
+<style>
+body{margin:0;font-family:Poppins;background:#fafafa;scroll-behavior:smooth;}
+h2,h3{font-family:'Playfair Display';color:#d915b5;text-align:center;}
+section{padding:50px 20px;}
+button{cursor:pointer;border:none;border-radius:5px;transition:0.3s;}
+a{text-decoration:none;color:inherit;}
+header{position:sticky;top:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:white;box-shadow:0 2px 10px rgba(0,0,0,0.05);}
+.logo{font-family:'Playfair Display';font-size:28px;color:#d915b5;}
+nav a{margin-left:20px;font-weight:500;transition:0.3s;}
+nav a:hover{color:#1de227;}
+.hero{
+  height:70vh;
+  background:url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;font-size:40px;text-align:center;
+  animation: backgroundShift 20s ease-in-out infinite alternate;
+}
+@keyframes backgroundShift{
+  0%{ background-position:center top; }
+  50%{ background-position:center center; }
+  100%{ background-position:center bottom; }
+}
+.hero button{background:#1de227;color:white;padding:15px 25px;margin-top:20px;font-size:18px;}
+.stats{display:flex;justify-content:center;gap:50px;margin-top:30px;flex-wrap:wrap;}
+.stat{background:white;padding:20px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);text-align:center;transition:0.3s;}
+.stat:hover{transform:scale(1.05);}
+.stat h3{margin:0;color:#e29d1d;font-size:24px;}
+.category-section{margin-top:50px;}
+.category-section h2{margin-bottom:20px;}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;}
+.card{background:white;padding:10px;border-radius:12px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.08);transition:0.3s;}
+.card:hover{transform:scale(1.05);}
+.card img{width:100%;height:200px;object-fit:cover;border-radius:8px;transition: transform 0.3s ease, filter 0.3s ease;}
+.card img:hover{transform: scale(1.05) rotate(1deg); filter: brightness(1.1);}
+.price{color:#1de227;font-weight:bold;margin:10px 0;}
+.card button{background:#1de227;color:white;padding:10px;width:90%;margin-bottom:5px;}
+button:hover{background: linear-gradient(45deg,#1de227,#d915b5);transform:scale(1.05);}
+#cart{background:white;padding:20px;margin:30px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+#cart div{margin-bottom:5px;}
+#cart h3{margin-top:10px;}
+.contact-btn{background:#25D366;color:white;padding:12px 20px;margin-top:10px;}
+.about p{text-align:center;max-width:700px;margin:auto;line-height:1.6;}
+footer{background:#d915b5;padding:30px;text-align:center;margin-top:50px;font-size:14px;}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Gracey Glow</div>
+<nav>
+<a href="#hero">Home</a>
+<a href="#about">About</a>
+<a href="#necklaces">Necklaces</a>
+<a href="#rings">Rings</a>
+<a href="#lip">Lip Products</a>
+<a href="#face">Face</a>
+<a href="#eyes">Eyes</a>
+<a href="#skin">Skincare</a>
+<a href="#hiring">we are hiring</a>
+</nav>
+<div>Cart: <span id="count">0</span></div>
+</header>
+
+<section class="hero" id="hero" data-aos="fade-down" data-aos-duration="1500">
+Luxury Jewelry & Beauty Collection
+<button data-aos="fade-up" data-aos-delay="500" data-aos-duration="1500" onclick="document.getElementById('necklaces').scrollIntoView({behavior:'smooth'})">Shop Now</button>
+</section>
+
+<section class="stats" id="stats">
+<div class="stat" data-aos="fade-right" data-aos-delay="100"><h3>200+</h3><p>Happy Clients</p></div>
+<div class="stat" data-aos="fade-up" data-aos-delay="200"><h3>50+</h3><p>Products</p></div>
+<div class="stat" data-aos="fade-left" data-aos-delay="300"><h3>5+</h3><p>Years Experience</p></div>
+</section>
+
+<section id="about" data-aos="fade-up">
+<h2>About Us</h2>
+<div class="about">
+<p>Gracey Glow offers elegant jewelry and premium beauty products designed to enhance your natural beauty. Our mission is to bring luxury and style to your everyday life.</p>
+</div>
+</section>
+
+<section class="category-section" id="necklaces" data-aos="fade-up"><h2 data-aos="fade-up">Necklaces</h2><div class="products-grid" id="necklace-products"></div></section>
+<section class="category-section" id="rings" data-aos="fade-up"><h2 data-aos="fade-up">Rings</h2><div class="products-grid" id="ring-products"></div></section>
+<section class="category-section" id="lip" data-aos="fade-up"><h2 data-aos="fade-up">Lip Products</h2><div class="products-grid" id="lip-products"></div></section>
+<section class="category-section" id="face" data-aos="fade-up"><h2 data-aos="fade-up">Face Products</h2><div class="products-grid" id="face-products"></div></section>
+<section class="category-section" id="eyes" data-aos="fade-up"><h2 data-aos="fade-up">Eye Products</h2><div class="products-grid" id="eye-products"></div></section>
+<section class="category-section" id="skin" data-aos="fade-up"><h2 data-aos="fade-up">Skincare</h2><div class="products-grid" id="skin-products"></div></section>
+
+<section id="cart" data-aos="fade-up">
+<h2>Your Cart 🛒</h2>
+<div id="items"></div>
+<h3>Total: $<span id="total">0</span></h3>
+<button onclick="clearCart()">Clear Cart</button>
+<button onclick="orderWhatsApp()" class="contact-btn">Order via WhatsApp</button>
+<div id="paypal-button-container" style="margin-top:15px;"></div>
+</section>
+
+<section id="hiring" data-aos="fade-up" style="text-align:center;">
+
+  <h2>We Are Hiring</h2>
+  <p>Join our team by filling in the form below.</p>
+
+  <form action="#" method="post" onsubmit="sendToWhatsApp(); return false;">
+
+    <label>Full Name</label><br>
+    <input type="text" name="fullname" placeholder="Enter your full name" required 
+    style="padding:8px; width:300px; border:2px solid #ccc; border-radius:5px;"><br><br>
+
+    <label>Phone Number</label><br>
+    <input type="tel" name="phone" placeholder="07XXXXXXXX" required 
+    style="padding:8px; width:300px; border:2px solid #ccc; border-radius:5px;"><br><br>
+
+    <label>Email</label><br>
+    <input type="email" name="email" placeholder="example@gmail.com" required 
+    style="padding:8px; width:300px; border:2px solid #ccc; border-radius:5px;"><br><br>
+
+    <label>Profession</label><br>
+    <input type="text" name="profession" placeholder="e.g. Designer, Marketer, Cleaner" required 
+    style="padding:8px; width:300px; border:2px solid #ccc; border-radius:5px;"><br><br>
+
+    <button type="submit" 
+    style="padding:10px 20px; background:green; color:white; border:none; border-radius:5px;">
+      Submit Application
+    </button>
+
+  </form>
+</section>
+
+<script>
+function sendToWhatsApp() {
+  var name = document.querySelector('input[name="fullname"]').value;
+  var phone = document.querySelector('input[name="phone"]').value;
+  var email = document.querySelector('input[name="email"]').value;
+  var profession = document.querySelector('input[name="profession"]').value;
+
+  var message =
+    "New Job Application:%0A" +
+    "Name: " + name + "%0A" +
+    "Phone: " + phone + "%0A" +
+    "Email: " + email + "%0A" +
+    "Profession: " + profession;
+
+  window.open("https://wa.me/254707189911?text=" + message, "_blank");
+}
+</script>
+<footer data-aos="fade-up">© 2026 Gracey Glow</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD"></script>
+
+<script>
+let products = [
+{name:"Pendant Necklace",price:35,category:"necklace",img:"https://ae01.alicdn.com/kf/S2f073113c3e842819436a99e5278a2f1o.jpg"},
+{name:"Choker Necklace",price:25,category:"necklace",img:"https://tse3.mm.bing.net/th/id/OIP.SH4VT6zjvIxF2fj068jggwHaHd?pid=ImgDet&w=474&h=477&rs=1&o=7&rm=3"},
+{name:"Layered Necklace",price:40,category:"necklace",img:"https://i.pinimg.com/736x/7c/b5/4a/7cb54a342191a55c4bcebbdb055fab22.jpg"},
+{name:"Pearl Necklace",price:45,category:"necklace",img:"https://static.wixstatic.com/media/a2472c_1994d9922b4f49d08ee8a41b680ad8b9~mv2.webp/v1/fill/w_980,h_551,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/a2472c_1994d9922b4f49d08ee8a41b680ad8b9~mv2.webp"},
+{name:"Engagement Ring",price:80,category:"ring",img:"https://i.ytimg.com/vi/9hHUSsTQFaE/maxresdefault.jpg"},
+{name:"Wedding Ring",price:60,category:"ring",img:"https://c8.alamy.com/comp/2J65P0W/gold-wedding-rings-6-realistic-isolated-sets-noble-metal-with-diamonds-jewelry-against-white-background-vector-illustration-2J65P0W.jpg"},
+{name:"Stackable Ring",price:25,category:"ring",img:"https://i.pinimg.com/originals/2c/e6/23/2ce623a9747ec425dcfb2e70296e57b1.jpg"},
+{name:"Matte Lipstick",price:10,category:"lip",img:"https://www.temptalia.com/wp-content/uploads/2019/11/revlon_super-lustrous-lipstick_003_product-550x550.jpg"},
+{name:"Liquid Lipstick",price:12,category:"lip",img:"https://th.bing.com/th/id/R.8feefce06b720a5b68f393565c5093ec?rik=G%2f%2bgOIFA%2bILIAA&riu=http%3a%2f%2fbpc.h-cdn.co%2fassets%2f17%2f08%2f1487795855-liquid-lipsticks.jpg&ehk=ibM2YM3TcF01pxqWpX3e3ZkWDC9IM1pBwVWYgtxS6HE%3d&risl=&pid=ImgRaw&r=0"},
+{name:"Lip Gloss - Pink",price:9,category:"lip",img:"https://i.pinimg.com/736x/97/3b/20/973b20e54ed065b0727fe0b91129651d.jpg"},
+{name:"Lip Gloss - Clear",price:8,category:"lip",img:"https://i.pinimg.com/originals/26/7d/23/267d2398c2803d95abe0c30251ad4aec.jpg"},
+{name:"Lip Balm",price:6,category:"lip",img:"https://www.ministeringprintables.com/wp-content/uploads/2016/07/DIY-Lip-Balm.jpg"},
+{name:"Foundation",price:15,category:"face",img:"https://www.makeup.com/-/media/project/loreal/brand-sites/mdc/americas/us/articles/2019/05_may/15-best-matte-foundations/matte-foundations-to-add-to-your-stash-hero-mudc-051619.jpg"},
+{name:"Concealer",price:10,category:"face",img:"https://test-storage-mumbai.s3.amazonaws.com/uploads/article/image/299/concealers_l.jpg"},
+{name:"Blush",price:9,category:"face",img:"https://tse3.mm.bing.net/th/id/OIP.qEAyj-0ddPpAdKZ9tnNMoAHaEO?rs=1&pid=ImgDetMain&o=7&rm=3"},
+{name:"Highlighter",price:11,category:"face",img:"https://www.megoonthego.com/wp-content/uploads/2019/04/best-face-highlighters-sq.jpg"},
+{name:"Mascara",price:10,category:"eye",img:"https://m.media-amazon.com/images/I/71va04buQAL._SL1500_.jpg"},
+{name:"Eyeliner",price:8,category:"eye",img:"https://i.ebayimg.com/images/g/YvEAAOSwhYBjQpOy/s-l1200.jpg"},
+{name:"Eyeshadow Palette",price:18,category:"eye",img:"https://tse1.mm.bing.net/th/id/OIP.0m99WUpIAxA1JPV8JfBWUAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3"},
+{name:"Moisturizer",price:15,category:"skin",img:"https://tse4.mm.bing.net/th/id/OIP.FjkcM1PHe-n04xrmSyvnjQHaEw?rs=1&pid=ImgDetMain&o=7&rm=3"},
+{name:"Cleanser",price:12,category:"skin",img:"https://blog.ebunoluwole.com/wp-content/uploads/2022/08/img_6702-scaled.jpg"},
+{name:"Serum",price:18,category:"skin",img:"https://th.bing.com/th/id/R.8ec0fb36a0a9b8bec5c97aff7fe00d4a?rik=XUmH8XIYBJq1UA&riu=http%3a%2f%2fwww.ellennoir.co.uk%2fwp-content%2fuploads%2f2022%2f08%2f20220314_235023-1440x1920.jpg&ehk=IdH4u1V2MgArODTRTIRn3M4Yx09VnDcYiLATcgYa3WA%3d&risl=&pid=ImgRaw&r=0"},
+{name:"Sunscreen",price:14,category:"skin",img:"https://img.freepik.com/premium-photo/sunscreen-set-sun-protection-cream-lotion-spray-bottles-tube-containers-isolated-white-background-summer-leisure-sun-tanning-concept-3d-illustration_104576-266.jpg"}
+];
+
+let cart=[]; let total=0;
+
+function displayCategoryProducts(){
+const categories=["necklace","ring","lip","face","eye","skin"];
+categories.forEach(cat=>{
+let container=document.getElementById(cat+"-products");
+let html="";
+let left=true;
+products.filter(p=>p.category===cat).forEach(p=>{
+const animation=left?"fade-right":"fade-left";
+html+=`<div class="card" data-aos="${animation}" data-aos-duration="1000">
+<img src="${p.img}" class="product-img">
+<h3>${p.name}</h3>
+<p class="price">$${p.price}</p>
+<button onclick="addCart('${p.name}',${p.price})">Add to Cart</button>
+</div>`;
+left=!left;
+});
+container.innerHTML=html;
+});
+}
+
+function addCart(name,price){
+cart.push({name,price}); total+=price;
+document.getElementById("count").innerText=cart.length;
+document.getElementById("total").innerText=total;
+let itemHTML="";
+cart.forEach(i=>{itemHTML+=`<div style="display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:5px 0;"><span>${i.name}</span><span>$${i.price}</span></div>`;});
+document.getElementById("items").innerHTML=itemHTML;
+}
+
+function clearCart(){cart=[];total=0;document.getElementById("count").innerText=0;document.getElementById("total").innerText=0;document.getElementById("items").innerHTML="";}
+
+function orderWhatsApp(){
+if(cart.length===0){alert("Your cart is empty!"); return;}
+let message="Hello, I want to order:%0A";
+cart.forEach(item=>{message+=item.name+" - $"+item.price+"%0A";});
+message+="%0ATotal: $"+total;
+let phone="254707189911";
+window.open("https://wa.me/"+phone+"?text="+message,"_blank");
+}
+
+displayCategoryProducts();
+
+paypal.Buttons({
+createOrder: function(data, actions){return actions.order.create({ purchase_units:[{ amount:{ value:total.toFixed(2) } }] });},
+onApprove: function(data, actions){return actions.order.capture().then(function(details){alert('Transaction completed by '+details.payer.name.given_name); clearCart();});}
+}).render('#paypal-button-container');
+
+AOS.init({ duration: 1000, once: true, mirror: false });
+
+// Animate stats numbers
+function animateStats(){
+const stats=document.querySelectorAll('.stat h3');
+stats.forEach(stat=>{const count=new CountUp(stat,parseInt(stat.innerText)); if(!count.error){count.start();}});
+}
+window.addEventListener('scroll', ()=>{
+const rect=document.getElementById('stats').getBoundingClientRect();
+if(rect.top < window.innerHeight) animateStats();
+},{once:true});
+</script>
+
+</body>
+</html>
